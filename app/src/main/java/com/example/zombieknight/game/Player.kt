@@ -78,25 +78,25 @@ class Player(
         // falling
         if (velocity.y > 0) {
             val t = platformHit()
-            if (t != null){
+            if (t != null) {
                 pos.y = t.rect.top + 1
                 velocity.y = 0f
                 setBottomLeft(pos)
             }
         }
         // jumping
-        if (velocity.y < 0){
-            if(platformHit() != null){
+        if (velocity.y < 0) {
+            if (platformHit() != null) {
                 velocity.y = 0f
-                while(platformHit() != null){
+                while (platformHit() != null) {
                     pos.y += 1
                     setBottomLeft(pos)
                 }
             }
         }
         // portals
-        for(p in portals){
-            if(rect.intersects(p.rect)){
+        for (p in portals) {
+            if (rect.intersects(p.rect)) {
                 portalSound.play()
                 pos.x = if (pos.x > WINDOW_WIDTH / 2) 86f else WINDOW_WIDTH - 150
                 pos.y = if (pos.y > WINDOW_HEIGHT / 2) 64f else WINDOW_HEIGHT - 132
@@ -107,29 +107,29 @@ class Player(
     }
 
     private fun checkAnimation() {
-        if(animateJump){
-            if(animate(jumpFrames, 0.1f)) animateJump = false
+        if (animateJump) {
+            if (animate(jumpFrames, 0.1f)) animateJump = false
         }
-        if(animateFire){
-            if(animate(attackFrames, 0.25f)) animateFire = false
+        if (animateFire) {
+            if (animate(attackFrames, 0.25f)) animateFire = false
         }
     }
 
     fun jump() {
-        if (platformHit() != null){
+        if (platformHit() != null) {
             jumpSound.play()
-            velocity.y = - VERTICAL_JUMP_SPEED
+            velocity.y = -VERTICAL_JUMP_SPEED
             animateJump = true
         }
     }
 
-    fun fire() : Bullet {
+    fun fire(): Bullet {
         slashSound.play()
         animateFire = true
         return Bullet(rect.center, facingLeft)
     }
 
-    fun reset(){
+    fun reset() {
         velocity = Vec2(0f, 0f)
         pos = startingPos.copy()
         setBottomLeft(pos)

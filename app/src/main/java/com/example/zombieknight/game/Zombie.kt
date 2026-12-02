@@ -12,7 +12,7 @@ class Zombie(
     private val dieFrames = loadFrames("zombie/$kind/dead", "Dead", 10)
     private val riseFrames = dieFrames.reversed()
     private val hitSound = addSound("zombie_hit")
-    private val kickSound = addSound("zombie_kick")
+    val kickSound = addSound("zombie_kick")
     private val portalSound = addSound("portal_sound")
 
     val direction: Int = listOf(-1, 1).random()
