@@ -21,13 +21,15 @@ class World(val input: Input) {
 
     private val background = Assets.image("background.png")
 
-    private val screen = Rect(Vec2(0f, 0f), Vec2(Entity.WINDOW_WIDTH, Entity.WINDOW_HEIGHT))
+    private val screen = Rect(Vec2(0f, 0f),
+        Vec2(Entity.WINDOW_WIDTH, Entity.WINDOW_HEIGHT))
 
     init {
         makeMap()
         buildLevel()
         game = Game(this, player)
-        game.pauseGame("Zombie Knight", "tap or press Enter to Begin", null)
+        game.pauseGame("Zombie Knight",
+            "tap or press Enter to Begin", null)
     }
 
     private fun makeMap() {

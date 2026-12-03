@@ -1,7 +1,6 @@
 package com.example.zombieknight.game
 
 import kotlin.math.min
-import kotlin.math.round
 
 data class HudState(
     val score: Int,
@@ -111,27 +110,55 @@ class Game(private val world: World, private val player: Player) {
     }
 
     private fun checkRoundCompletion() {
-
+        if (roundTime == 0) startNewRound()
     }
 
     private fun checkGameOver() {
-
+        if (player.health <= 0) {
+            music.stop()
+            pauseGame(
+                "Game Over! Final Score: $score",
+                "Tap or press Enter to play again..."
+            ) { resetGame() }
+        }
     }
 
     private fun startNewRound() {
-
+        roundNumber += 1
+        if (roundNumber < STARTING_ZOMBIE_CREATION_TIME) zombieCreationTime -= 1
+        roundTime = STARTING_ROUND_TIME
+        world.clearAll()
+        player.reset()
+        pauseGame(
+            "You survived the night!",
+            "Tap or press Enter to continue...",
+            null
+        )
     }
 
-    fun pauseGame() {
-
+    fun pauseGame(mainMessage: String, subMessage: String , then: (() -> Unit)?) {
+        music.pause()
+        mainText = mainMessage
+        subText = subMessage
+        paused = true
+        onResume = then
     }
 
     fun resume() {
-
+        paused = false
+        if (music.playing) music.resume() else music.play()
+        onResume?.invoke()
     }
 
     private fun resetGame() {
-
+        score = 0
+        roundNumber = 1
+        roundTime = STARTING_ROUND_TIME
+        zombieCreationTime = STARTING_ZOMBIE_CREATION_TIME
+        player.health = Player.STARTING_HEALTH
+        player.reset()
+        world.clearAll()
+        music.play()
     }
 
 
