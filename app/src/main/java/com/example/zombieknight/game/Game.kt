@@ -96,7 +96,7 @@ class Game(private val world: World, private val player: Player) {
             }
         }
 
-        for (z in world.zombies) {
+        for (z in world.zombies.toList()) {
             if (z.alive && !z.isDead) {
                 for (r in world.rubies) {
                     if (r.alive && z.rect.intersects(r.rect)) {
@@ -148,6 +148,7 @@ class Game(private val world: World, private val player: Player) {
         paused = false
         if (music.playing) music.resume() else music.play()
         onResume?.invoke()
+        onResume = null
     }
 
     private fun resetGame() {

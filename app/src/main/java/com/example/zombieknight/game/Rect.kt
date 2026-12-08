@@ -17,7 +17,6 @@ class Rect(var pos: Vec2, var size: Vec2) {
         return check1 && check2 && check3 && check4
     }
 
-    override fun toString(): String {
-        return "Rect($pos.x, $pos.y, $size.x, $size.y)"
-    }
+    override fun toString() =
+        "Rect(${pos.x}, ${pos.y}, ${size.x}, ${size.y})"
 }

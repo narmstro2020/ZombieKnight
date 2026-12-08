@@ -16,8 +16,7 @@ open class Entity(size: Vec2) {
     }
 
     fun setBottomLeft(pos: Vec2) {
-        val newPos = pos - Vec2(0f, rect.pos.y)
-        setTopLeft(newPos)
+        setTopLeft(Vec2(pos.x, pos.y - rect.size.y))
     }
 
     fun draw(surface: Surface) {

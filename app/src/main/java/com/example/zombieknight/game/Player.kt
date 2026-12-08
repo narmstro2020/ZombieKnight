@@ -48,6 +48,7 @@ class Player(
 
     private fun move() {
         // handle inputs
+        acceleration = Vec2(0f, GRAVITY)
         if (input.isPressed(MOVE_LEFT)) {
             acceleration.x = -HORIZONTAL_ACCELERATION
             facingLeft = true
