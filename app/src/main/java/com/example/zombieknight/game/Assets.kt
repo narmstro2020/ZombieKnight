@@ -60,5 +60,19 @@ object Assets {
     fun tiles(folder: String, count: Int): List<Texture> =
         (0..<count).map { image("$folder/Tile_$it") }
 
+    fun everything () : List<Texture> = buildList {
+        add(image("background.png"))
+        add(image("player/slash.png"))
+        for (i in 1..5) add(image("tiles/Tile ($i).png"))
+        for (anim in listOf("run" to "Run", "idle" to "Idle", "jump" to "Jump", "attack" to "Attack"))
+            addAll(frames("player/${anim.first}", anim.second, 10))
+        for (kind in listOf("boy", "girl")) {
+            addAll(frames("zombie/$kind/walk", "Walk", 10))
+            addAll(frames("zombie/$kind/dead", "Dead", 10))
+        }
+        addAll(tiles("ruby", 7))
+        for (color in listOf("green", "purple")) addAll(tiles("portals/$color", 22))
+    }
+
 }
 
