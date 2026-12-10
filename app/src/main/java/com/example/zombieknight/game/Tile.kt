@@ -23,7 +23,7 @@ class Tile(pos: Vec2, val type: Type) :
     val isPlatform get() = type != DIRT && type != EMPTY
 
     init {
-        showTexture("")
+        showTexture(Assets.image("tiles/Tile (${type.ordinal}).png"))
         setTopLeft(pos)
     }
 

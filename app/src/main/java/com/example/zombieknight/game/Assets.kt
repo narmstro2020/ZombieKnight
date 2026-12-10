@@ -54,11 +54,11 @@ object Assets {
     }
 
     fun frames(folder: String, base: String, count: Int): List<Texture> {
-        return (1..count).map { image("$folder/$base`_$it") }
+        return (1..count).map { image("$folder/$it") }
     }
 
     fun tiles(folder: String, count: Int): List<Texture> =
-        (0..<count).map { image("$folder/Tile_$it") }
+        (0..<count).map { image("$folder/$it") }
 
     fun everything () : List<Texture> = buildList {
         add(image("background.png"))
