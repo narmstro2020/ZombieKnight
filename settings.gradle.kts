@@ -23,4 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "ZombieKnight"
-include(":app")
+include(":app")       // the Android app
+include(":desktop")   // the same game in a desktop window: gradlew :desktop:run
