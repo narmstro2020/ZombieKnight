@@ -14,9 +14,9 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.example.zombieknight.ui.GameFonts
 import com.example.zombieknight.ui.GameScreen
 
-class MainActivity : ComponentActivity(){
+class MainActivity : ComponentActivity() {
 
-    private val vm : GameViewModel by viewModels()
+    private val vm: GameViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,13 +34,12 @@ class MainActivity : ComponentActivity(){
         }
     }
 
-    @Composable
-    fun rememberGameFonts() = remember{
-        GameFonts(
-            pixel = FontFamily(Font(R.font.pixel)),
-            title = FontFamily(Font(R.font.poultrygeist))
-        )
+}
 
-    }
-
+@Composable
+fun rememberGameFonts() = remember {
+    GameFonts(
+        pixel = FontFamily(Font(R.font.pixel)),
+        title = FontFamily(Font(R.font.poultrygeist))
+    )
 }
